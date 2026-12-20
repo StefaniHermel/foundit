@@ -1,0 +1,110 @@
+{
+  "itens": [
+    {
+      "id": "1",
+      "tipo": "achado",
+      "titulo": "Chave com chaveiro de coruja",
+      "descricao": "Molho com 3 chaves e um chaveiro de coruja azul.",
+      "categoria": "Chaves",
+      "local": "Praça central de Garopaba, perto do parquinho",
+      "coordenada": { "latitude": -28.0273, "longitude": -48.6192 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-12-10T14:30:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "2",
+      "tipo": "perdido",
+      "titulo": "Cachorro caramelo com coleira azul",
+      "descricao": "Vira-lata de porte médio, muito dócil, atende por Thor.",
+      "categoria": "Pets",
+      "local": "Praia da Garopaba, perto do canto sul",
+      "coordenada": { "latitude": -28.0315, "longitude": -48.614 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-12-12T09:15:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    },
+    {
+      "id": "3",
+      "tipo": "perdido",
+      "titulo": "Carteira preta com documentos",
+      "descricao": "Carteira de couro preta com RG e CNH no nome de Bruno.",
+      "categoria": "Documentos",
+      "local": "Rodoviária de Garopaba",
+      "coordenada": null,
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-12-14T18:00:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    },
+    {
+      "id": "4",
+      "tipo": "achado",
+      "titulo": "Fone de ouvido branco sem fio",
+      "descricao": "Estojo de fone bluetooth branco, encontrado em um banco.",
+      "categoria": "Eletrônicos",
+      "local": "Praia do Rosa, perto do estacionamento",
+      "coordenada": { "latitude": -28.1285, "longitude": -48.6415 },
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-12-15T11:40:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "5",
+      "tipo": "achado",
+      "titulo": "Casaco jeans infantil",
+      "descricao": "Casaco jeans tamanho 6, com bolso bordado de estrela.",
+      "categoria": "Roupas",
+      "local": "Escola municipal, portão principal",
+      "coordenada": { "latitude": -28.025, "longitude": -48.623 },
+      "foto": "",
+      "status": "resolvido",
+      "criadoEm": "2026-12-05T08:20:00.000Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "6",
+      "tipo": "perdido",
+      "titulo": "Óculos de grau com armação vermelha",
+      "descricao": "Óculos de grau, armação vermelha, estojo cinza.",
+      "categoria": "Outros",
+      "local": "Mercado do centro",
+      "coordenada": null,
+      "foto": "",
+      "status": "aberto",
+      "criadoEm": "2026-12-16T16:10:00.000Z",
+      "usuarioId": "2",
+      "nomeContato": "Bruno",
+      "whatsapp": "48999990002"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "1",
+      "nome": "Ana",
+      "email": "ana@foundit.app",
+      "senha": "123456",
+      "whatsapp": "48999990001"
+    },
+    {
+      "id": "2",
+      "nome": "Bruno",
+      "email": "bruno@foundit.app",
+      "senha": "123456",
+      "whatsapp": "48999990002"
+    }
+  ]
+}
