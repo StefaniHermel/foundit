@@ -1,6 +1,7 @@
 import { ComponentProps } from 'react';
 import Ionicons from '@react-native-vector-icons/ionicons';
 import { Tabs } from 'expo-router/js-tabs';
+import { tema } from '../../theme';
 
 type NomeIcone = ComponentProps<typeof Ionicons>['name'];
 
@@ -14,6 +15,11 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={({ route }) => ({
+        headerStyle: { backgroundColor: tema.primariaEscura },
+        headerTintColor: '#fff',
+        sceneStyle: { backgroundColor: tema.fundo },
+        tabBarActiveTintColor: tema.primaria,
+        tabBarInactiveTintColor: tema.textoSuave,
         tabBarIcon: ({ color, size, focused }) => (
           <Ionicons
             name={focused ? icones[route.name].cheio : icones[route.name].vazado}
