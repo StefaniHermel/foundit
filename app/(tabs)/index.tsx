@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import Aviso from '../../components/Aviso';
 import CartaoItem from '../../components/CartaoItem';
 import Chip from '../../components/Chip';
@@ -78,7 +78,17 @@ export default function MuralScreen() {
           />
         }
       />
+          
+      <Pressable
+        style={styles.botaoPublicar}
+        onPress={() => router.push('/novo')}
+        accessibilityRole="button"
+        accessibilityLabel="Publicar item"
+      >
+        <Text style={styles.textoPublicar}>+ Publicar</Text>
+      </Pressable>
     </View>
+    
   );
 }
 
@@ -94,5 +104,18 @@ const styles = StyleSheet.create({
     color: tema.texto,
   },
   filtros: { flexDirection: 'row', gap: 8 },
-  lista: { padding: 16, gap: 10, paddingBottom: 100 },
+   lista: { padding: 16, gap: 10, paddingBottom: 100 },
+  botaoPublicar: {
+    position: 'absolute',
+    right: 20,
+    bottom: 20,
+    backgroundColor: tema.primaria,
+    borderRadius: 30,
+    paddingVertical: 14,
+    paddingHorizontal: 20,
+    elevation: 4,
+  },
+  textoPublicar: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
 });
+
+
