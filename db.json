@@ -3,13 +3,13 @@
     {
       "id": "1",
       "tipo": "achado",
+      "status": "aberto",
       "titulo": "Chave com chaveiro de coruja",
       "descricao": "Molho com 3 chaves e um chaveiro de coruja azul.",
       "categoria": "Chaves",
       "local": "Praça central de Garopaba, perto do parquinho",
       "coordenada": { "latitude": -28.0273, "longitude": -48.6192 },
       "foto": "",
-      "status": "resolvido",
       "criadoEm": "2026-12-10T14:30:00.000Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
@@ -69,7 +69,7 @@
       "local": "Escola municipal, portão principal",
       "coordenada": { "latitude": -28.025, "longitude": -48.623 },
       "foto": "",
-      "status": "resolvido",
+      "status": "aberto",
       "criadoEm": "2026-12-05T08:20:00.000Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
@@ -108,4 +108,6 @@
     }
   ]
 }
+
+
 
