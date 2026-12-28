@@ -1,12 +1,26 @@
 import { router } from 'expo-router';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { ActivityIndicator, FlatList, StyleSheet, TextInput, View } from 'react-native';
 import Aviso from '../../components/Aviso';
 import CartaoItem from '../../components/CartaoItem';
+import Chip from '../../components/Chip';
 import { useItens } from '../../contexts/ItensContext';
 import { tema } from '../../theme';
+import { FiltroTipo } from '../../types';
+import { filtrarItens } from '../../utils/itens';
+
+const FILTROS: { valor: FiltroTipo; texto: string }[] = [
+  { valor: 'todos', texto: 'Todos' },
+  { valor: 'perdido', texto: 'Perdidos' },
+  { valor: 'achado', texto: 'Achados' },
+];
 
 export default function MuralScreen() {
   const { itens, carregando, erro, recarregar } = useItens();
+  const [filtro, setFiltro] = useState<FiltroTipo>('todos');
+  const [busca, setBusca] = useState('');
+  // useMemo: só filtra de novo quando a lista, o filtro ou a busca mudam
+  const visiveis = useMemo(() => filtrarItens(itens, filtro, busca), [itens, filtro, busca]);
 
   // estado 1: carregando pela primeira vez
   if (carregando && itens.length === 0) {
@@ -20,8 +34,28 @@ export default function MuralScreen() {
 
   return (
     <View style={styles.container}>
+      <View style={styles.topo}>
+        <TextInput
+          value={busca}
+          onChangeText={setBusca}
+          placeholder="Buscar: chave, carteira, gato..."
+          placeholderTextColor="#888"
+          style={styles.busca}
+        />
+        <View style={styles.filtros}>
+          {FILTROS.map((f) => (
+            <Chip
+              key={f.valor}
+              texto={f.texto}
+              ativo={filtro === f.valor}
+              onPress={() => setFiltro(f.valor)}
+            />
+          ))}
+        </View>
+      </View>
+
       <FlatList
-        data={itens}
+        data={visiveis}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
           <CartaoItem
@@ -30,10 +64,19 @@ export default function MuralScreen() {
           />
         )}
         contentContainerStyle={styles.lista}
+        keyboardShouldPersistTaps="handled"
         refreshing={carregando}
         onRefresh={recarregar} // puxar a lista para baixo busca de novo
         // estado 3: a lista está vazia
-        ListEmptyComponent={<Aviso mensagem="Nada por aqui. Publique o primeiro item!" />}
+        ListEmptyComponent={
+          <Aviso
+            mensagem={
+              itens.length === 0
+                ? 'Nada por aqui. Publique o primeiro item!'
+                : 'Nenhum item encontrado.'
+            }
+          />
+        }
       />
     </View>
   );
@@ -41,5 +84,15 @@ export default function MuralScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: tema.fundo },
+  topo: { padding: 16, paddingBottom: 0, gap: 10 },
+  busca: {
+    backgroundColor: tema.cartao,
+    borderColor: tema.borda,
+    borderWidth: 1,
+    borderRadius: 10,
+    padding: 12,
+    color: tema.texto,
+  },
+  filtros: { flexDirection: 'row', gap: 8 },
   lista: { padding: 16, gap: 10, paddingBottom: 100 },
 });
