@@ -1,8 +1,13 @@
 // Tudo que o app conversa com a API sobre os itens
 import { api } from './api';
-import { Item } from '../types';
+import { Item, NovoItem } from '../types';
 
 export async function listarItens(): Promise<Item[]> {
   const resposta = await api.get<Item[]>('/itens');
+  return resposta.data;
+}
+
+export async function criarItem(novo: NovoItem): Promise<Item> {
+  const resposta = await api.post<Item>('/itens', novo); // o json-server cria o id
   return resposta.data;
 }

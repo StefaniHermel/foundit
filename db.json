@@ -8,7 +8,10 @@
       "descricao": "Molho com 3 chaves e um chaveiro de coruja azul.",
       "categoria": "Chaves",
       "local": "Praça central de Garopaba, perto do parquinho",
-      "coordenada": { "latitude": -28.0273, "longitude": -48.6192 },
+      "coordenada": {
+        "latitude": -28.0273,
+        "longitude": -48.6192
+      },
       "foto": "",
       "criadoEm": "2026-12-10T14:30:00.000Z",
       "usuarioId": "1",
@@ -22,7 +25,10 @@
       "descricao": "Vira-lata de porte médio, muito dócil, atende por Thor.",
       "categoria": "Pets",
       "local": "Praia da Garopaba, perto do canto sul",
-      "coordenada": { "latitude": -28.0315, "longitude": -48.614 },
+      "coordenada": {
+        "latitude": -28.0315,
+        "longitude": -48.614
+      },
       "foto": "",
       "status": "aberto",
       "criadoEm": "2026-12-12T09:15:00.000Z",
@@ -52,7 +58,10 @@
       "descricao": "Estojo de fone bluetooth branco, encontrado em um banco.",
       "categoria": "Eletrônicos",
       "local": "Praia do Rosa, perto do estacionamento",
-      "coordenada": { "latitude": -28.1285, "longitude": -48.6415 },
+      "coordenada": {
+        "latitude": -28.1285,
+        "longitude": -48.6415
+      },
       "foto": "",
       "status": "aberto",
       "criadoEm": "2026-12-15T11:40:00.000Z",
@@ -67,7 +76,10 @@
       "descricao": "Casaco jeans tamanho 6, com bolso bordado de estrela.",
       "categoria": "Roupas",
       "local": "Escola municipal, portão principal",
-      "coordenada": { "latitude": -28.025, "longitude": -48.623 },
+      "coordenada": {
+        "latitude": -28.025,
+        "longitude": -48.623
+      },
       "foto": "",
       "status": "aberto",
       "criadoEm": "2026-12-05T08:20:00.000Z",
@@ -89,6 +101,21 @@
       "usuarioId": "2",
       "nomeContato": "Bruno",
       "whatsapp": "00000000000"
+    },
+    {
+      "tipo": "perdido",
+      "titulo": "chave",
+      "descricao": "De metal com enfeite",
+      "categoria": "Chaves",
+      "local": "Garopaba",
+      "foto": "",
+      "coordenada": null,
+      "status": "aberto",
+      "criadoEm": "2026-12-31T14:01:49.447Z",
+      "usuarioId": "1",
+      "nomeContato": "Ana",
+      "whatsapp": "00000000000",
+      "id": "__p6uvPYvFw"
     }
   ],
   "usuarios": [
@@ -106,8 +133,6 @@
       "senha": "123456",
       "whatsapp": "00000000000"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
-
-
-

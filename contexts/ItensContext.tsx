@@ -1,12 +1,13 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { listarItens } from '../services/itens';
-import { Item } from '../types';
+import { criarItem, listarItens } from '../services/itens';
+import { Item, NovoItem } from '../types';
 
 type ItensContextType = {
   itens: Item[];
   carregando: boolean;
   erro: string;
   recarregar: () => Promise<void>;
+  publicar: (novo: NovoItem) => Promise<void>;
 };
 
 const ItensContext = createContext<ItensContextType | null>(null);
@@ -28,12 +29,20 @@ export function ItensProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const publicar = useCallback(async (novo: NovoItem) => {
+    const criado = await criarItem(novo); // se der erro, a tela de publicar trata
+    setItens((atual) => [criado, ...atual]); // o item novo entra no topo
+  }, []);
+
   // abriu o app: busca os itens uma vez
   useEffect(() => {
     recarregar();
   }, [recarregar]);
 
-  const valor = useMemo(() => ({ itens, carregando, erro, recarregar }), [itens, carregando, erro, recarregar]);
+  const valor = useMemo(
+    () => ({ itens, carregando, erro, recarregar, publicar }),
+    [itens, carregando, erro, recarregar, publicar]
+  );
 
   return <ItensContext.Provider value={valor}>{children}</ItensContext.Provider>;
 }
@@ -43,4 +52,3 @@ export function useItens() {
   if (!contexto) throw new Error('useItens precisa estar dentro do <ItensProvider>');
   return contexto;
 }
-
