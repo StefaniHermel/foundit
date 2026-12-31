@@ -13,7 +13,7 @@
       "criadoEm": "2026-12-10T14:30:00.000Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
-      "whatsapp": "48999990001"
+      "whatsapp": "00000000000"
     },
     {
       "id": "2",
@@ -28,7 +28,7 @@
       "criadoEm": "2026-12-12T09:15:00.000Z",
       "usuarioId": "2",
       "nomeContato": "Bruno",
-      "whatsapp": "48999990002"
+      "whatsapp": "00000000000"
     },
     {
       "id": "3",
@@ -43,7 +43,7 @@
       "criadoEm": "2026-12-14T18:00:00.000Z",
       "usuarioId": "2",
       "nomeContato": "Bruno",
-      "whatsapp": "48999990002"
+      "whatsapp": "00000000000"
     },
     {
       "id": "4",
@@ -58,7 +58,7 @@
       "criadoEm": "2026-12-15T11:40:00.000Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
-      "whatsapp": "48999990001"
+      "whatsapp": "00000000000"
     },
     {
       "id": "5",
@@ -73,7 +73,7 @@
       "criadoEm": "2026-12-05T08:20:00.000Z",
       "usuarioId": "1",
       "nomeContato": "Ana",
-      "whatsapp": "48999990001"
+      "whatsapp": "00000000000"
     },
     {
       "id": "6",
@@ -88,7 +88,7 @@
       "criadoEm": "2026-12-16T16:10:00.000Z",
       "usuarioId": "2",
       "nomeContato": "Bruno",
-      "whatsapp": "48999990002"
+      "whatsapp": "00000000000"
     }
   ],
   "usuarios": [
@@ -97,14 +97,14 @@
       "nome": "Ana",
       "email": "ana@foundit.app",
       "senha": "123456",
-      "whatsapp": "48999990001"
+      "whatsapp": "00000000000"
     },
     {
       "id": "2",
       "nome": "Bruno",
       "email": "bruno@foundit.app",
       "senha": "123456",
-      "whatsapp": "48999990002"
+      "whatsapp": "00000000000"
     }
   ]
 }
