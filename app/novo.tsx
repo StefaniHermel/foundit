@@ -79,6 +79,7 @@ export default function NovoScreen() {
         erro={errors.descricao}
         multiline
         numberOfLines={4}
+        style={{ height: 100, textAlignVertical: 'top' }}
       />
 
       <Text style={styles.rotulo}>Categoria</Text>
