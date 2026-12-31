@@ -4,6 +4,7 @@ import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, Vi
 import Aviso from '../../components/Aviso';
 import CartaoItem from '../../components/CartaoItem';
 import Chip from '../../components/Chip';
+import { useAuth } from '../../contexts/AuthContext';
 import { useItens } from '../../contexts/ItensContext';
 import { tema } from '../../theme';
 import { FiltroTipo } from '../../types';
@@ -16,6 +17,7 @@ const FILTROS: { valor: FiltroTipo; texto: string }[] = [
 ];
 
 export default function MuralScreen() {
+  const { usuario } = useAuth();
   const { itens, carregando, erro, recarregar } = useItens();
   const [filtro, setFiltro] = useState<FiltroTipo>('todos');
   const [busca, setBusca] = useState('');
@@ -78,17 +80,16 @@ export default function MuralScreen() {
           />
         }
       />
-          
+
       <Pressable
         style={styles.botaoPublicar}
-        onPress={() => router.push('/novo')}
+        onPress={() => router.push(usuario ? '/novo' : '/login')}
         accessibilityRole="button"
         accessibilityLabel="Publicar item"
       >
         <Text style={styles.textoPublicar}>+ Publicar</Text>
       </Pressable>
     </View>
-    
   );
 }
 
@@ -104,7 +105,7 @@ const styles = StyleSheet.create({
     color: tema.texto,
   },
   filtros: { flexDirection: 'row', gap: 8 },
-   lista: { padding: 16, gap: 10, paddingBottom: 100 },
+  lista: { padding: 16, gap: 10, paddingBottom: 100 },
   botaoPublicar: {
     position: 'absolute',
     right: 20,
@@ -117,5 +118,3 @@ const styles = StyleSheet.create({
   },
   textoPublicar: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
 });
-
-
