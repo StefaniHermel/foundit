@@ -3,10 +3,11 @@ import { Linking, ScrollView, Share, StyleSheet, Text, View } from 'react-native
 import Aviso from '../../components/Aviso';
 import BotaoAcao from '../../components/BotaoAcao';
 import Foto from '../../components/Foto';
+import Mapa from '../../components/Mapa';
 import SeloTipo from '../../components/SeloTipo';
 import { useItens } from '../../contexts/ItensContext';
-import { montarLinkWhatsApp } from '../../utils/whatsapp';
 import { tema } from '../../theme';
+import { montarLinkWhatsApp } from '../../utils/whatsapp';
 
 export default function DetalheScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -19,7 +20,7 @@ export default function DetalheScreen() {
 
   const aberto = item.status === 'aberto';
 
-   async function chamarNoWhatsApp() {
+  async function chamarNoWhatsApp() {
     if (!item) return;
 
     try {
@@ -29,8 +30,7 @@ export default function DetalheScreen() {
     }
   }
 
-     async function compartilhar() {
-   
+  async function compartilhar() {
     if (!item) return;
 
     const tipo = item.tipo === 'perdido' ? 'Perdido' : 'Achado';
@@ -51,7 +51,16 @@ export default function DetalheScreen() {
       <SeloTipo item={item} />
       <Text style={styles.titulo}>{item.titulo}</Text>
       <Text>{item.descricao}</Text>
-      {/* TODO 3: um cartão com categoria, local, data e quem publicou (nomeContato) */}
+
+      <View style={styles.cartao}>
+        <Text>🏷️ {item.categoria}</Text>
+        <Text>📍 {item.local}</Text>
+        <Text>
+          🕒 Publicado em {new Date(item.criadoEm).toLocaleDateString('pt-BR')} por {item.nomeContato}
+        </Text>
+      </View>
+
+      {item.coordenada && <Mapa itens={[item]} zoomPerto altura={180} />}
 
       {aberto && (
         <BotaoAcao
@@ -60,7 +69,7 @@ export default function DetalheScreen() {
           onPress={chamarNoWhatsApp}
         />
       )}
-     {aberto && <BotaoAcao titulo="Compartilhar" onPress={compartilhar} vazado />}
+      {aberto && <BotaoAcao titulo="Compartilhar" onPress={compartilhar} vazado />}
     </ScrollView>
   );
 }
@@ -68,5 +77,5 @@ export default function DetalheScreen() {
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, backgroundColor: tema.fundo },
   titulo: { fontSize: 22, fontWeight: 'bold', color: tema.texto },
+  cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 12, gap: 4 },
 });
-
