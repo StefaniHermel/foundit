@@ -31,6 +31,7 @@ export default function LoginScreen() {
         <TextInput
           style={styles.campo}
           placeholder="E-mail"
+          accessibilityLabel="E-mail"
           value={email}
           onChangeText={setEmail}
           keyboardType="email-address"
@@ -39,6 +40,7 @@ export default function LoginScreen() {
         <TextInput
           style={styles.campo}
           placeholder="Senha"
+          accessibilityLabel="Senha"
           value={senha}
           onChangeText={setSenha}
           secureTextEntry

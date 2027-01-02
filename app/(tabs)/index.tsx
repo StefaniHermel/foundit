@@ -40,6 +40,7 @@ export default function MuralScreen() {
         <TextInput
           value={busca}
           onChangeText={setBusca}
+          accessibilityLabel="Buscar itens"          
           placeholder="Buscar: chave, carteira, gato..."
           placeholderTextColor={tema.textoSuave}
           style={styles.busca}
