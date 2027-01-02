@@ -27,6 +27,6 @@ export default function MapaScreen() {
 const styles = StyleSheet.create({
   tela: { flex: 1, padding: 12, gap: 8 },
   legenda: { flexDirection: 'row', gap: 16 },
-  ajuda: { fontSize: 12, color: '#666' },
+  ajuda: { fontSize: 12, color: tema.textoSuave },
 });
 

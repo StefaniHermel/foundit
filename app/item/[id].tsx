@@ -128,6 +128,6 @@ export default function DetalheScreen() {
 const styles = StyleSheet.create({
   container: { padding: 16, gap: 12, backgroundColor: tema.fundo },
   titulo: { fontSize: 22, fontWeight: 'bold', color: tema.texto },
-  cartao: { backgroundColor: '#fff', borderRadius: 12, padding: 12, gap: 4 },
+  cartao: { backgroundColor: tema.cartao, borderRadius: 12, padding: 12, gap: 4 },
   erro: { color: tema.erro, fontSize: 13 },
 });

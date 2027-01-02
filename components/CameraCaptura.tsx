@@ -42,8 +42,8 @@ export default function CameraCaptura({ onFoto, onCancelar }: CameraCapturaProps
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#111214' },
-  texto: { color: '#fff', fontSize: 16, textAlign: 'center' },
+  container: { flex: 1, backgroundColor: tema.cameraFundo },
+  texto: { color: tema.branco, fontSize: 16, textAlign: 'center' },
   controles: { position: 'absolute', bottom: 40, left: 0, right: 0, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' },
-  disparo: { width: 76, height: 76, borderRadius: 38, backgroundColor: '#fff', borderWidth: 6, borderColor: tema.primaria },
+  disparo: { width: 76, height: 76, borderRadius: 38, backgroundColor: tema.cartao, borderWidth: 6, borderColor: tema.primaria },
 });

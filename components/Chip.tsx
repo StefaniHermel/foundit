@@ -31,5 +31,5 @@ const styles = StyleSheet.create({
     backgroundColor: tema.cartao,
   },
   texto: { color: tema.texto, fontSize: 14 },
-  textoAtivo: { color: '#fff', fontWeight: 'bold' },
+  textoAtivo: { color: tema.branco, fontWeight: 'bold' },
 });

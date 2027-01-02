@@ -33,7 +33,7 @@ export default function BotaoAcao({ titulo, onPress, cor = tema.primaria, carreg
         ]}
       >
         {carregando ? (
-          <ActivityIndicator color={vazado ? cor : '#fff'} />
+          <ActivityIndicator color={vazado ? cor : tema.branco} />
         ) : (
           <Text style={[styles.texto, vazado && { color: cor }]}>{titulo}</Text>
         )}
@@ -44,5 +44,5 @@ export default function BotaoAcao({ titulo, onPress, cor = tema.primaria, carreg
 
 const styles = StyleSheet.create({
   botao: { paddingVertical: 14, paddingHorizontal: 18, borderRadius: 12, alignItems: 'center' },
-  texto: { color: '#fff', fontSize: 16, fontWeight: 'bold' },
+  texto: { color: tema.branco, fontSize: 16, fontWeight: 'bold' },
 });

@@ -56,6 +56,6 @@ const styles = StyleSheet.create({
   tela: { flex: 1, backgroundColor: tema.fundo },
   conteudo: { flexGrow: 1, justifyContent: 'center', padding: 24, gap: 12 },
   titulo: { fontSize: 28, fontWeight: 'bold', textAlign: 'center', color: tema.primaria },
-  campo: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#ddd', borderRadius: 10, padding: 12 },
-  erro: { color: 'red', textAlign: 'center' },
+  campo: { backgroundColor: tema.cartao, borderWidth: 1, borderColor: tema.borda, borderRadius: 10, padding: 12 },
+  erro: { color: tema.erro, textAlign: 'center' },
 });

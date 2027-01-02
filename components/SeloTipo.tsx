@@ -17,5 +17,5 @@ export default function SeloTipo({ item }: { item: Item }) {
 
 const styles = StyleSheet.create({
   selo: { alignSelf: 'flex-start', paddingVertical: 3, paddingHorizontal: 8, borderRadius: 6 },
-  texto: { color: '#fff', fontSize: 11, fontWeight: 'bold' },
+  texto: { color: tema.branco, fontSize: 11, fontWeight: 'bold' },
 });

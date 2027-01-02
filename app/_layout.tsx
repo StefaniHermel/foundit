@@ -20,7 +20,7 @@ function Rotas() {
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: tema.primariaEscura },
-        headerTintColor: '#fff',
+        headerTintColor: tema.branco,
         contentStyle: { backgroundColor: tema.fundo },
       }}
     >

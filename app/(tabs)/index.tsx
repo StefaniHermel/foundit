@@ -41,7 +41,7 @@ export default function MuralScreen() {
           value={busca}
           onChangeText={setBusca}
           placeholder="Buscar: chave, carteira, gato..."
-          placeholderTextColor="#888"
+          placeholderTextColor={tema.textoSuave}
           style={styles.busca}
         />
         <View style={styles.filtros}>
@@ -112,8 +112,8 @@ const styles = StyleSheet.create({
     color: tema.texto,
   },
   filtros: { flexDirection: 'row', gap: 8 },
-  faixaOffline: { backgroundColor: '#fff3cd', borderRadius: 10, padding: 10 },
-  textoOffline: { color: '#333', fontSize: 13 },
+  faixaOffline: { backgroundColor: tema.avisoFundo, borderRadius: 10, padding: 10 },
+  textoOffline: { color: tema.texto, fontSize: 13 },
   lista: { padding: 16, gap: 10, paddingBottom: 100 },
   botaoPublicar: {
     position: 'absolute',
@@ -125,5 +125,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     elevation: 4,
   },
-  textoPublicar: { color: '#fff', fontWeight: 'bold', fontSize: 16 },
+  textoPublicar: { color: tema.branco, fontWeight: 'bold', fontSize: 16 },
 });

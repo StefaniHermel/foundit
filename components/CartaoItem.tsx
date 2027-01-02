@@ -1,3 +1,4 @@
+import { tema } from '../theme';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Item } from '../types';
 import Foto from './Foto';
@@ -30,7 +31,7 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 12,
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: tema.cartao,
   },
   resolvido: { opacity: 0.55 },
   textos: { flex: 1, gap: 4 },

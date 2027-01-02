@@ -11,4 +11,7 @@ export const tema = {
   borda: '#E2DCEF',
   whatsapp: '#25D366',
   erro: '#C0392B',
+  branco: '#FFFFFF',
+  avisoFundo: '#FFF3CD',
+  cameraFundo: '#111214',
 };
