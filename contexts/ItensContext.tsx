@@ -1,5 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { criarItem, listarItens } from '../services/itens';
+import { apagarItem, criarItem, listarItens, mudarStatus } from '../services/itens';
 import { Item, NovoItem } from '../types';
 
 type ItensContextType = {
@@ -8,6 +8,8 @@ type ItensContextType = {
   erro: string;
   recarregar: () => Promise<void>;
   publicar: (novo: NovoItem) => Promise<void>;
+  marcarResolvido: (id: string) => Promise<void>;
+  apagar: (id: string) => Promise<void>;
 };
 
 const ItensContext = createContext<ItensContextType | null>(null);
@@ -34,14 +36,24 @@ export function ItensProvider({ children }: { children: ReactNode }) {
     setItens((atual) => [criado, ...atual]); // o item novo entra no topo
   }, []);
 
+  const marcarResolvido = useCallback(async (id: string) => {
+    const atualizado = await mudarStatus(id, 'resolvido');
+    setItens((atual) => atual.map((item) => (item.id === id ? atualizado : item))); // troca só esse item
+  }, []);
+
+  const apagar = useCallback(async (id: string) => {
+    await apagarItem(id);
+    setItens((atual) => atual.filter((item) => item.id !== id)); // tira o item da lista
+  }, []);
+
   // abriu o app: busca os itens uma vez
   useEffect(() => {
     recarregar();
   }, [recarregar]);
 
   const valor = useMemo(
-    () => ({ itens, carregando, erro, recarregar, publicar }),
-    [itens, carregando, erro, recarregar, publicar]
+    () => ({ itens, carregando, erro, recarregar, publicar, marcarResolvido, apagar }),
+    [itens, carregando, erro, recarregar, publicar, marcarResolvido, apagar]
   );
 
   return <ItensContext.Provider value={valor}>{children}</ItensContext.Provider>;
