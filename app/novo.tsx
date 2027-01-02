@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { router } from 'expo-router';
 import { Controller, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import BotaoAcao from '../components/BotaoAcao';
+import CameraCaptura from '../components/CameraCaptura';
 import CampoTexto from '../components/CampoTexto';
 import Chip from '../components/Chip';
 import { useAuth } from '../contexts/AuthContext';
 import { useItens } from '../contexts/ItensContext';
+import { useLocalizacao } from '../hooks/useLocalizacao';
 import { CATEGORIAS, ItemForm, itemSchema } from '../schemas/item';
 import { tema } from '../theme';
 
@@ -24,6 +26,9 @@ export default function NovoScreen() {
   const { usuario } = useAuth();
   const { publicar } = useItens();
   const [erroEnvio, setErroEnvio] = useState('');
+  const [foto, setFoto] = useState('');
+  const [cameraAberta, setCameraAberta] = useState(false);
+  const { posicao, buscando, erro: erroLocal, buscarPosicao } = useLocalizacao();
 
   const {
     control,
@@ -40,8 +45,8 @@ export default function NovoScreen() {
     try {
       await publicar({
         ...dados, // tipo, titulo, descricao, categoria, local (já validados)
-        foto: '', // etapa 12: a foto da câmera
-        coordenada: null, // etapa 12: a posição do GPS
+        foto,
+        coordenada: posicao,
         status: 'aberto',
         criadoEm: new Date().toISOString(),
         usuarioId: usuario.id,
@@ -52,6 +57,18 @@ export default function NovoScreen() {
     } catch {
       setErroEnvio('Não foi possível publicar. A API está ligada?');
     }
+  }
+
+  if (cameraAberta) {
+    return (
+      <CameraCaptura
+        onFoto={(uri) => {
+          setFoto(uri);
+          setCameraAberta(false);
+        }}
+        onCancelar={() => setCameraAberta(false)}
+      />
+    );
   }
 
   return (
@@ -103,6 +120,17 @@ export default function NovoScreen() {
 
       <CampoTexto control={control} name="local" rotulo="Onde?" placeholder="Ex.: Praça XV, perto do parquinho" erro={errors.local} />
 
+      <BotaoAcao titulo="📍 Usar minha localização" onPress={buscarPosicao} carregando={buscando} />
+      {posicao && (
+        <Text style={styles.rotulo}>
+          Local marcado: {posicao.latitude.toFixed(5)}, {posicao.longitude.toFixed(5)}
+        </Text>
+      )}
+      {erroLocal !== '' && <Text style={styles.erro}>{erroLocal}</Text>}
+
+      <BotaoAcao titulo="📸 Tirar foto do objeto" onPress={() => setCameraAberta(true)} />
+      {foto !== '' && <Image source={{ uri: foto }} style={styles.miniatura} />}
+
       {erroEnvio !== '' && <Text style={styles.erro}>{erroEnvio}</Text>}
       <BotaoAcao titulo="Publicar no mural" onPress={handleSubmit(enviar)} carregando={isSubmitting} />
     </ScrollView>
@@ -114,4 +142,5 @@ const styles = StyleSheet.create({
   rotulo: { fontWeight: 'bold', color: tema.texto },
   linha: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   erro: { color: tema.erro, fontSize: 13 },
+  miniatura: { width: 120, height: 120, borderRadius: 8, alignSelf: 'center' },
 });
