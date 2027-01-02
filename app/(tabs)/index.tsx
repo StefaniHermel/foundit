@@ -18,7 +18,7 @@ const FILTROS: { valor: FiltroTipo; texto: string }[] = [
 
 export default function MuralScreen() {
   const { usuario } = useAuth();
-  const { itens, carregando, erro, recarregar } = useItens();
+  const { itens, carregando, erro, offline, recarregar } = useItens();
   const [filtro, setFiltro] = useState<FiltroTipo>('todos');
   const [busca, setBusca] = useState('');
   // useMemo: só filtra de novo quando a lista, o filtro ou a busca mudam
@@ -54,6 +54,13 @@ export default function MuralScreen() {
             />
           ))}
         </View>
+        {offline && (
+          <View style={styles.faixaOffline}>
+            <Text style={styles.textoOffline}>
+              Você está offline. Mostrando o mural salvo. Puxe para atualizar.
+            </Text>
+          </View>
+        )}
       </View>
 
       <FlatList
@@ -105,6 +112,8 @@ const styles = StyleSheet.create({
     color: tema.texto,
   },
   filtros: { flexDirection: 'row', gap: 8 },
+  faixaOffline: { backgroundColor: '#fff3cd', borderRadius: 10, padding: 10 },
+  textoOffline: { color: '#333', fontSize: 13 },
   lista: { padding: 16, gap: 10, paddingBottom: 100 },
   botaoPublicar: {
     position: 'absolute',

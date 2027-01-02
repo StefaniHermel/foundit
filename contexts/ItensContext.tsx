@@ -1,4 +1,5 @@
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { lerMural, salvarMural } from '../services/cache';
 import { apagarItem, criarItem, listarItens, mudarStatus } from '../services/itens';
 import { Item, NovoItem } from '../types';
 
@@ -6,6 +7,7 @@ type ItensContextType = {
   itens: Item[];
   carregando: boolean;
   erro: string;
+  offline: boolean;
   recarregar: () => Promise<void>;
   publicar: (novo: NovoItem) => Promise<void>;
   marcarResolvido: (id: string) => Promise<void>;
@@ -18,14 +20,24 @@ export function ItensProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<Item[]>([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState('');
+  const [offline, setOffline] = useState(false); // true = mostrando a cópia salva
 
   const recarregar = useCallback(async () => {
     setCarregando(true);
     setErro('');
     try {
-      setItens(await listarItens());
+      const daApi = await listarItens();
+      setItens(daApi);
+      setOffline(false);
+      await salvarMural(daApi); // guarda uma cópia no SQLite
     } catch {
-      setErro('Não foi possível carregar o mural. A API está ligada? O IP do .env está certo?');
+      const salvos = await lerMural(); // API fora: usa a cópia
+      if (salvos.length > 0) {
+        setItens(salvos);
+        setOffline(true);
+      } else {
+        setErro('Não foi possível carregar o mural.'); // só se não tem nada salvo
+      }
     } finally {
       setCarregando(false);
     }
@@ -52,8 +64,8 @@ export function ItensProvider({ children }: { children: ReactNode }) {
   }, [recarregar]);
 
   const valor = useMemo(
-    () => ({ itens, carregando, erro, recarregar, publicar, marcarResolvido, apagar }),
-    [itens, carregando, erro, recarregar, publicar, marcarResolvido, apagar]
+    () => ({ itens, carregando, erro, offline, recarregar, publicar, marcarResolvido, apagar }),
+    [itens, carregando, erro, offline, recarregar, publicar, marcarResolvido, apagar]
   );
 
   return <ItensContext.Provider value={valor}>{children}</ItensContext.Provider>;

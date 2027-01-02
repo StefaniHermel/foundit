@@ -29,8 +29,19 @@
       "expo-status-bar",
       "@react-native-vector-icons/ionicons",
       "expo-secure-store",
-      ["expo-camera", { "cameraPermission": "O FoundIt! usa a câmera para você fotografar o objeto." }],
-      ["expo-location", { "locationWhenInUsePermission": "O FoundIt! usa a sua localização para marcar o objeto no mapa." }]
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O FoundIt! usa a câmera para você fotografar o objeto."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "O FoundIt! usa a sua localização para marcar o objeto no mapa."
+        }
+      ],
+      "expo-sqlite"
     ]
   }
 }
